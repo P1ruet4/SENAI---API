@@ -1,4 +1,5 @@
 import express from "express";
+import  cors from 'cors';
 import { Cliente } from "./models/clientes.js";
 
 const app = express();
@@ -6,6 +7,8 @@ const app = express();
 const port = 3000;
 
 app.use(express.json());
+app.use(cors());
+app.use(express.urlencoded({extended: true}))
 
 app.post("/cadastro", function (req, res) {
   const { nome, telefone, status } = req.body;
